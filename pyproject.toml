@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "term-music"
+dynamic = ["version"]
+description = "Operate Apple Music from your terminal with a text user interface."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["textual>=1.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
+
+[project.scripts]
+term-music = "termmusic.cli:main"
+
+[tool.hatch.version]
+path = "src/termmusic/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/termmusic"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["macos: needs macOS tools such as osacompile"]
+
+[tool.coverage.run]
+source = ["termmusic"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 80
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
