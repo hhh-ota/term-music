@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import math
+import os
 
 from termmusic.music import PlayerStatus, Track
 
-STATE_ICONS = {"playing": "▶", "paused": "⏸", "stopped": "■"}
+STATE_ICONS = {"playing": "▶", "paused": "⏸", "stopped": "■", "fast forwarding": "⏩", "rewinding": "⏪"}
 
 
 def format_time(seconds: float) -> str:
