@@ -29,7 +29,7 @@ STATUS = f"""\
 if application "Music" is not running then return "{NOT_RUNNING}"
 set sep to character id 31
 tell application "Music"
-    set playerState to player state as string
+    set st to player state as string
     set vol to sound volume as string
     set sh to shuffle enabled as string
     set rp to song repeat as string
@@ -38,7 +38,7 @@ tell application "Music"
     set trackAlbum to ""
     set pos to "0"
     set dur to "0"
-    if playerState is not "stopped" then
+    if st is not "stopped" then
         try
             set t to current track
             set trackName to name of t
@@ -50,7 +50,7 @@ tell application "Music"
             set pos to player position as string
         end try
     end if
-    return playerState & sep & trackName & sep & trackArtist & sep & trackAlbum ¬
+    return st & sep & trackName & sep & trackArtist & sep & trackAlbum ¬
         & sep & pos & sep & dur & sep & vol & sep & sh & sep & rp
 end tell"""
 
