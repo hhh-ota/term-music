@@ -70,7 +70,7 @@ return out"""
 
 
 def clamp_volume(volume: int) -> int:
-    return max(0, min(MAX_VOLUME, int(volume)))
+    return max(0, int(volume))
 
 
 def set_volume(volume: int) -> str:
